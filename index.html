@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Groupe Valmont — Distributeur Exclusif ABM Cocktail Pro | France & Francophonie</title>
+  <meta name="description" content="Groupe Valmont, distributeur exclusif de Finest Call, Master of Mixes et Reàl pour la France et les pays francophones. Partenaire officiel ABM Cocktail Pro.">
+  <meta name="theme-color" content="#0A0A0F">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0A0A0F',
+            obsidianLight: '#12121A',
+            obsidianLighter: '#1A1A25',
+            gold: '#C9A96E',
+            goldLight: '#D4BC8B',
+            goldDark: '#A68B52',
+            champagne: '#F5E6C8',
+            ivory: '#F0EBE3',
+            finest: { DEFAULT: '#4A90D9', dark: '#1E3A5F', light: '#7AB4ED' },
+            master: { DEFAULT: '#C44D6A', dark: '#3D1020', light: '#E07080' },
+            real: { DEFAULT: '#2E9E8F', dark: '#0F2818', light: '#5FC0A8' },
+          },
+          fontFamily: {
+            display: ['Playfair Display', 'Georgia', 'serif'],
+            body: ['Inter', 'system-ui', 'sans-serif'],
+            accent: ['Cormorant Garamond', 'Georgia', 'serif'],
+          },
+          animation: {
+            'float': 'float 6s ease-in-out infinite',
+            'pulse-slow': 'pulse-slow 4s ease-in-out infinite',
+            'gradient-shift': 'gradient-shift 12s ease infinite',
+            'spin-slow': 'spin 20s linear infinite',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-20px)' },
+            },
+            'pulse-slow': {
+              '0%, 100%': { opacity: 1, transform: 'scale(1)' },
+              '50%': { opacity: 0.7, transform: 'scale(0.95)' },
+            },
+            'gradient-shift': {
+              '0%': { backgroundPosition: '0% 50%' },
+              '50%': { backgroundPosition: '100% 50%' },
+              '100%': { backgroundPosition: '0% 50%' },
+            },
+          },
+        },
+      },
+    }
+  </script>
+
+  <!-- GSAP -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <link rel="stylesheet" href="css/custom.css">
+</head>
+<body class="bg-obsidian text-ivory font-body antialiased overflow-x-hidden">
+
+  <!-- Custom Cursor -->
+  <div id="cursor" class="custom-cursor hidden lg:block"></div>
+  <div id="cursor-follower" class="custom-cursor-follower hidden lg:block"></div>
+
+  <!-- Noise Overlay -->
+  <div class="noise-overlay pointer-events-none fixed inset-0 z-[9999] opacity-[0.025]"></div>
+
+  <!-- Progress Bar -->
+  <div class="progress-bar fixed top-0 left-0 h-[2px] bg-gold z-[1001] origin-left" id="progressBar"></div>
+
+  <!-- ========== NAVIGATION ========== -->
+  <nav id="navbar" class="fixed top-0 left-0 right-0 z-[1000] transition-all duration-500">
+    <div class="max-w-[1400px] mx-auto px-6 lg:px-12">
+      <div class="flex items-center justify-between h-20 lg:h-24">
+        <!-- Logo -->
+        <a href="#" class="group flex items-center gap-3 relative z-10">
+          <div class="logo-mark w-10 h-10 lg:w-11 lg:h-11 relative">
+            <svg viewBox="0 0 44 44" fill="none" class="w-full h-full">
+              <rect x="2" y="2" width="40" height="40" rx="8" stroke="currentColor" stroke-width="1.2" class="text-gold/40 group-hover:text-gold/80 transition-colors duration-500"/>
+              <rect x="8" y="8" width="28" height="28" rx="5" stroke="currentColor" stroke-width="0.8" class="text-gold/20 group-hover:text-gold/50 transition-colors duration-500"/>
+              <text x="22" y="24" text-anchor="middle" class="fill-gold font-display text-[13px] font-semibold tracking-wider">GV</text>
+            </svg>
+          </div>
+          <div class="flex flex-col leading-none">
+            <span class="text-[0.6rem] lg:text-[0.65rem] font-light tracking-[0.25em] text-gold uppercase">Groupe</span>
+            <span class="font-display text-lg lg:text-xl font-semibold tracking-[0.12em] text-ivory mt-0.5">VALMONT</span>
+          </div>
+        </a>
+
+        <!-- Desktop Nav -->
+        <div class="hidden lg:flex items-center gap-10">
+          <a href="#marques" class="nav-link text-[0.8rem] font-medium tracking-wide text-ivory/60 hover:text-gold transition-colors duration-300 relative group">
+            Nos Marques
+            <span class="absolute -bottom-1 left-0 w-0 h-px bg-gold transition-all duration-300 group-hover:w-full"></span>
+          </a>
+          <a href="#territoire" class="nav-link text-[0.8rem] font-medium tracking-wide text-ivory/60 hover:text-gold transition-colors duration-300 relative group">
+            Territoire
+            <span class="absolute -bottom-1 left-0 w-0 h-px bg-gold transition-all duration-300 group-hover:w-full"></span>
+          </a>
+          <a href="#philosophie" class="nav-link text-[0.8rem] font-medium tracking-wide text-ivory/60 hover:text-gold transition-colors duration-300 relative group">
+            Philosophie
+            <span class="absolute -bottom-1 left-0 w-0 h-px bg-gold transition-all duration-300 group-hover:w-full"></span>
+          </a>
+          <a href="#contact" class="ml-4 px-6 py-2.5 bg-gold/10 border border-gold/30 text-gold text-[0.75rem] font-semibold tracking-wider uppercase rounded-lg hover:bg-gold hover:text-obsidian transition-all duration-300">
+            Contact
+          </a>
+        </div>
+
+        <!-- Mobile Toggle -->
+        <button id="menuToggle" class="lg:hidden relative z-10 w-10 h-10 flex flex-col items-center justify-center gap-1.5" aria-label="Menu">
+          <span class="menu-line w-6 h-[1.5px] bg-ivory transition-all duration-300 origin-center"></span>
+          <span class="menu-line w-6 h-[1.5px] bg-ivory transition-all duration-300 origin-center"></span>
+          <span class="menu-line w-4 h-[1.5px] bg-ivory transition-all duration-300 origin-center ml-auto"></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="lg:hidden fixed inset-0 bg-obsidian/98 backdrop-blur-xl z-[999] opacity-0 pointer-events-none transition-opacity duration-500">
+      <div class="flex flex-col items-center justify-center h-full gap-8">
+        <a href="#marques" class="mobile-link text-2xl font-display text-ivory/80 hover:text-gold transition-colors">Nos Marques</a>
+        <a href="#territoire" class="mobile-link text-2xl font-display text-ivory/80 hover:text-gold transition-colors">Territoire</a>
+        <a href="#philosophie" class="mobile-link text-2xl font-display text-ivory/80 hover:text-gold transition-colors">Philosophie</a>
+        <a href="#contact" class="mobile-link mt-4 px-8 py-3 bg-gold text-obsidian font-semibold rounded-lg">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ========== HERO SECTION ========== -->
+  <section id="hero" class="relative min-h-screen flex items-center justify-center overflow-hidden">
+    <!-- Background Elements -->
+    <div class="absolute inset-0 bg-obsidian">
+      <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_30%_40%,rgba(201,169,110,0.08)_0%,transparent_60%),radial-gradient(ellipse_at_70%_60%,rgba(42,13,24,0.3)_0%,transparent_50%)]"></div>
+      <div class="absolute top-1/4 left-1/4 w-[500px] h-[500px] rounded-full bg-gold/[0.03] blur-[120px] animate-pulse-slow"></div>
+      <div class="absolute bottom-1/4 right-1/4 w-[400px] h-[400px] rounded-full bg-master/5 blur-[100px] animate-pulse-slow" style="animation-delay: 2s;"></div>
+    </div>
+
+    <!-- Grid Pattern -->
+    <div class="absolute inset-0 opacity-[0.03]" style="background-image: linear-gradient(rgba(201,169,110,0.3) 1px, transparent 1px), linear-gradient(90deg, rgba(201,169,110,0.3) 1px, transparent 1px); background-size: 80px 80px;"></div>
+
+    <!-- Floating Particles -->
+    <div class="absolute inset-0 overflow-hidden pointer-events-none" id="particles"></div>
+
+    <!-- Content -->
+    <div class="relative z-10 max-w-[1400px] mx-auto px-6 lg:px-12 pt-32 pb-20 text-center">
+      <!-- Badge -->
+      <div class="hero-badge inline-flex items-center gap-3 px-5 py-2.5 rounded-full border border-gold/20 bg-gold/5 backdrop-blur-sm mb-10">
+        <span class="w-2 h-2 rounded-full bg-gold animate-pulse"></span>
+        <span class="text-[0.7rem] font-medium tracking-[0.2em] uppercase text-gold">Distributeur Officiel Exclusif — ABM Cocktail Pro</span>
+      </div>
+
+      <!-- Main Title -->
+      <h1 class="hero-title font-display text-[clamp(2.5rem,7vw,6rem)] font-semibold leading-[1.05] tracking-tight mb-8">
+        <span class="block text-ivory">L'Art du Cocktail</span>
+        <span class="block italic text-gold mt-2">Réinventé en France</span>
+      </h1>
+
+      <!-- Subtitle -->
+      <p class="hero-subtitle max-w-2xl mx-auto text-ivory/50 text-lg lg:text-xl font-light leading-relaxed mb-12">
+        Groupe Valmont ouvre un nouveau chapitre de la mixologie française en distribuant 
+        exclusivement les trois piliers d'ABM Cocktail Pro sur l'ensemble du territoire francophone.
+      </p>
+
+      <!-- CTA Buttons -->
+      <div class="hero-cta flex flex-col sm:flex-row items-center justify-center gap-4 mb-20">
+        <a href="#marques" class="group px-8 py-4 bg-gold text-obsidian font-semibold text-sm tracking-wider rounded-xl hover:bg-goldLight transition-all duration-300 hover:shadow-[0_0_40px_rgba(201,169,110,0.3)] flex items-center gap-3">
+          Découvrir le Portfolio
+          <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
+        </a>
+        <a href="#contact" class="px-8 py-4 border border-ivory/20 text-ivory/80 font-medium text-sm tracking-wider rounded-xl hover:border-gold/40 hover:text-gold transition-all duration-300">
+          Devenir Partenaire
+        </a>
+      </div>
+
+      <!-- Brand Strip -->
+      <div class="hero-brands flex items-center justify-center gap-8 lg:gap-14 flex-wrap">
+        <span class="text-ivory/20 text-xs tracking-[0.3em] uppercase font-medium">Nos Marques</span>
+        <div class="w-12 h-px bg-ivory/10"></div>
+        <span class="font-display text-lg text-ivory/40 tracking-wide">Finest Call</span>
+        <span class="text-gold/30">·</span>
+        <span class="font-display text-lg text-ivory/40 tracking-wide">Master of Mixes</span>
+        <span class="text-gold/30">·</span>
+        <span class="font-display text-lg text-ivory/40 tracking-wide">Reàl</span>
+      </div>
+    </div>
+
+    <!-- Scroll Indicator -->
+    <div class="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-3 opacity-50">
+      <span class="text-[0.6rem] tracking-[0.3em] uppercase text-ivory/40">Scroll</span>
+      <div class="w-px h-10 bg-gradient-to-b from-gold/50 to-transparent"></div>
+    </div>
+  </section>
+
+  <!-- ========== PARTNERSHIP BAR ========== -->
+  <section class="relative py-8 border-y border-ivory/[0.06] bg-obsidianLight/50 backdrop-blur-sm">
+    <div class="max-w-[1400px] mx-auto px-6 lg:px-12">
+      <div class="flex flex-wrap items-center justify-center lg:justify-between gap-6 lg:gap-0">
+        <div class="flex items-center gap-4">
+          <div class="w-10 h-10 rounded-lg bg-gold/10 flex items-center justify-center">
+            <i class="fa-solid fa-handshake text-gold text-sm"></i>
+          </div>
+          <div>
+            <p class="text-xs text-ivory/40 tracking-wider uppercase">Partenaire Officiel</p>
+            <p class="text-sm font-semibold text-ivory/80">ABM Cocktail Pro</p>
+          </div>
+        </div>
+        <div class="hidden lg:flex items-center gap-10">
+          <div class="text-center">
+            <p class="text-2xl font-display font-semibold text-gold">3</p>
+            <p class="text-[0.65rem] text-ivory/40 tracking-wider uppercase mt-1">Marques Premium</p>
+          </div>
+          <div class="w-px h-8 bg-ivory/10"></div>
+          <div class="text-center">
+            <p class="text-2xl font-display font-semibold text-gold">100+</p>
+            <p class="text-[0.65rem] text-ivory/40 tracking-wider uppercase mt-1">Références</p>
+          </div>
+          <div class="w-px h-8 bg-ivory/10"></div>
+          <div class="text-center">
+            <p class="text-2xl font-display font-semibold text-gold">FR+</p>
+            <p class="text-[0.65rem] text-ivory/40 tracking-wider uppercase mt-1">Pays Francophones</p>
+          </div>
+        </div>
+        <a href="https://abmcocktailpro.com" target="_blank" rel="noopener" class="flex items-center gap-2 text-xs text-ivory/30 hover:text-gold transition-colors group">
+          abmcocktailpro.com
+          <i class="fa-solid fa-arrow-up-right-from-square text-[0.6rem] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== BRANDS SECTION ========== -->
+  <section id="marques" class="relative py-32 lg:py-40">
+    <div class="max-w-[1400px] mx-auto px-6 lg:px-12">
+      <!-- Section Header -->
+      <div class="section-header text-center mb-20 lg:mb-28">
+        <span class="inline-block text-[0.7rem] font-medium tracking-[0.25em] uppercase text-gold border border-gold/20 px-5 py-2 rounded-full mb-6">Notre Portfolio</span>
+        <h2 class="font-display text-[clamp(2rem,5vw,4rem)] font-semibold text-ivory leading-tight mb-6">
+          Trois Légendes,<br><span class="italic text-gold">Un Vocabulaire Commun</span>
+        </h2>
+        <p class="max-w-xl mx-auto text-ivory/50 text-base lg:text-lg font-light leading-relaxed">
+          Chaque marque ABM incarne une philosophie distincte de la mixologie. Ensemble, 
+          elles constituent l'arsenal complet du bartender moderne.
+        </p>
+      </div>
+
+      <!-- Brand Cards -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8">
+        <!-- Finest Call -->
+        <article class="brand-card group relative rounded-2xl overflow-hidden border border-white/[0.06] bg-obsidianLight transition-all duration-500 hover:border-finest/30 hover:shadow-[0_20px_60px_rgba(74,144,217,0.1)]">
+          <div class="h-64 lg:h-72 relative overflow-hidden">
+            <div class="absolute inset-0 bg-gradient-to-br from-finest-dark via-[#0f2a50] to-[#1a4a8c] transition-transform duration-700 group-hover:scale-105"></div>
+            <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_60%,rgba(74,144,217,0.15)_0%,transparent_70%)]"></div>
+            <!-- Decorative circles -->
+            <div class="absolute top-4 right-4 w-24 h-24 rounded-full border border-white/5"></div>
+            <div class="absolute bottom-4 left-4 w-16 h-16 rounded-full border border-white/5"></div>
+            <div class="absolute inset-0 flex flex-col items-center justify-center">
+              <span class="font-display text-3xl lg:text-4xl text-white font-semibold tracking-wide relative z-10">Finest Call</span>
+              <span class="text-[0.6rem] tracking-[0.3em] uppercase text-white/40 mt-2 relative z-10">Premium Cocktail Ingredients</span>
+            </div>
+          </div>
+          <div class="p-7 lg:p-8">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-finest/10 border border-finest/20 mb-5">
+              <span class="w-1.5 h-1.5 rounded-full bg-finest"></span>
+              <span class="text-[0.7rem] font-medium text-finest-light tracking-wide">La Référence Professionnelle</span>
+            </div>
+            <p class="text-ivory/60 text-sm leading-relaxed mb-6">
+              Depuis plus de vingt ans, Finest Call établit la norme d'excellence en matière de sirops 
+              et purées professionnels. Une constance chimique irréprochable qui garantit la réplicabilité 
+              parfaite de chaque création.
+            </p>
+            <ul class="space-y-2.5 mb-7">
+              <li class="flex items-center gap-3 text-sm text-ivory/50">
+                <i class="fa-solid fa-check text-finest text-xs"></i>
+                Sirops premium & purées de fruits
+              </li>
+              <li class="flex items-center gap-3 text-sm text-ivory/50">
+                <i class="fa-solid fa-check text-finest text-xs"></i>
+                Mélanges cocktails classiques
+              </li>
+              <li class="flex items-center gap-3 text-sm text-ivory/50">
+                <i class="fa-solid fa-check text-finest text-xs"></i>
+                Standard CHR international
+              </li>
+            </ul>
+            <a href="https://www.finestcall.com" target="_blank" rel="noopener" class="inline-flex items-center gap-2 text-sm font-medium text-finest-light hover:gap-3 transition-all duration-300 group/link">
+              Explorer Finest Call
+              <i class="fa-solid fa-arrow-right text-xs transition-transform group-hover/link:translate-x-1"></i>
+            </a>
+          </div>
+        </article>
+
+        <!-- Master of Mixes -->
+        <article class="brand-card group relative rounded-2xl overflow-hidden border border-white/[0.06] bg-obsidianLight transition-all duration-500 hover:border-master/30 hover:shadow-[0_20px_60px_rgba(196,77,106,0.1)]">
+          <div class="h-64 lg:h-72 relative overflow-hidden">
+            <div class="absolute inset-0 bg-gradient-to-br from-master-dark via-[#3d1020] to-[#6b1a2a] transition-transform duration-700 group-hover:scale-105"></div>
+            <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_60%,rgba(196,77,106,0.15)_0%,transparent_70%)]"></div>
+            <div class="absolute top-4 right-4 w-24 h-24 rounded-full border border-white/5"></div>
+            <div class="absolute bottom-4 left-4 w-16 h-16 rounded-full border border-white/5"></div>
+            <div class="absolute inset-0 flex flex-col items-center justify-center">
+              <span class="font-display text-3xl lg:text-4xl text-white font-semibold tracking-wide relative z-10 text-center leading-tight">Master<br>of Mixes</span>
+              <span class="text-[0.6rem] tracking-[0.3em] uppercase text-white/40 mt-2 relative z-10">Cocktail Mixes</span>
+            </div>
+          </div>
+          <div class="p-7 lg:p-8">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-master/10 border border-master/20 mb-5">
+              <span class="w-1.5 h-1.5 rounded-full bg-master"></span>
+              <span class="text-[0.7rem] font-medium text-master-light tracking-wide">Leader Mondial</span>
+            </div>
+            <p class="text-ivory/60 text-sm leading-relaxed mb-6">
+              La marque de mélanges prêts-à-l'emploi la plus vendue au monde. Master of Mixes allie 
+              commodité opérationnelle et qualité premium pour les établissements à fort volume 
+              sans compromis sur le goût.
+            </p>
+            <ul class="space-y-2.5 mb-7">
+              <li class="flex items-center gap-3 text-sm text-ivory/50">
+                <i class="fa-solid fa-check text-master-light text-xs"></i>
+                Mélanges prêts-à-l'emploi premium
+              </li>
+              <li class="flex items-center gap-3 text-sm text-ivory/50">
+                <i class="fa-solid fa-check text-master-light text-xs"></i>
+                Margarita, Daiquiri, Bloody Mary
+              </li>
+              <li class="flex items-center gap-3 text-sm text-ivory/50">
+                <i class="fa-solid fa-check text-master-light text-xs"></i>
+                Gamme Big Bucket événementiel
+              </li>
+            </ul>
+            <a href="https://www.masterofmixes.com" target="_blank" rel="noopener" class="inline-flex items-center gap-2 text-sm font-medium text-master-light hover:gap-3 transition-all duration-300 group/link">
+              Explorer Master of Mixes
+              <i class="fa-solid fa-arrow-right text-xs transition-transform group-hover/link:translate-x-1"></i>
+            </a>
+          </div>
+        </article>
+
+        <!-- Reàl -->
+        <article class="brand-card group relative rounded-2xl overflow-hidden border border-white/[0.06] bg-obsidianLight transition-all duration-500 hover:border-real/30 hover:shadow-[0_20px_60px_rgba(46,158,143,0.1)]">
+          <div class="h-64 lg:h-72 relative overflow-hidden">
+            <div class="absolute inset-0 bg-gradient-to-br from-real-dark via-[#0e3018] to-[#145025] transition-transform duration-700 group-hover:scale-105"></div>
+            <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_60%,rgba(46,158,143,0.15)_0%,transparent_70%)]"></div>
+            <div class="absolute top-4 right-4 w-24 h-24 rounded-full border border-white/5"></div>
+            <div class="absolute bottom-4 left-4 w-16 h-16 rounded-full border border-white/5"></div>
+            <div class="absolute inset-0 flex flex-col items-center justify-center">
+              <span class="font-display text-3xl lg:text-4xl text-champagne font-semibold tracking-[0.15em] relative z-10">REÀL</span>
+              <span class="text-[0.6rem] tracking-[0.3em] uppercase text-champagne/40 mt-2 relative z-10">Infused Exotics</span>
+            </div>
+          </div>
+          <div class="p-7 lg:p-8">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-real/10 border border-real/20 mb-5">
+              <span class="w-1.5 h-1.5 rounded-full bg-real"></span>
+              <span class="text-[0.7rem] font-medium text-real-light tracking-wide">Craft & Premium</span>
+            </div>
+            <p class="text-ivory/60 text-sm leading-relaxed mb-6">
+              La seule gamme de sirops véritablement infusés aux purées de fruits. Reàl s'adresse 
+              aux créateurs audacieux qui repoussent les frontières de la mixologie contemporaine 
+              avec des saveurs authentiques et complexes.
+            </p>
+            <ul class="space-y-2.5 mb-7">
+              <li class="flex items-center gap-3 text-sm text-ivory/50">
+                <i class="fa-solid fa-check text-real-light text-xs"></i>
+                Sirops infusés aux purées de fruits
+              </li>
+              <li class="flex items-center gap-3 text-sm text-ivory/50">
+                <i class="fa-solid fa-check text-real-light text-xs"></i>
+                Usage mixologie & culinaire
+              </li>
+              <li class="flex items-center gap-3 text-sm text-ivory/50">
+                <i class="fa-solid fa-check text-real-light text-xs"></i>
+                Gamme Toppings & Beverages
+              </li>
+            </ul>
+            <a href="https://www.realingredients.com" target="_blank" rel="noopener" class="inline-flex items-center gap-2 text-sm font-medium text-real-light hover:gap-3 transition-all duration-300 group/link">
+              Explorer Reàl
+              <i class="fa-solid fa-arrow-right text-xs transition-transform group-hover/link:translate-x-1"></i>
+            </a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== PHILOSOPHY / ABOUT SECTION ========== -->
+  <section id="philosophie" class="relative py-32 lg:py-40 bg-obsidianLight/30">
+    <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_20%_50%,rgba(201,169,110,0.04)_0%,transparent_60%)]"></div>
+    
+    <div class="relative max-w-[1400px] mx-auto px-6 lg:px-12">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-center">
+        <!-- Left: Content -->
+        <div>
+          <span class="inline-block text-[0.7rem] font-medium tracking-[0.25em] uppercase text-gold border border-gold/20 px-5 py-2 rounded-full mb-8">Notre Vision</span>
+          <h2 class="font-display text-[clamp(2rem,4vw,3.5rem)] font-semibold text-ivory leading-tight mb-8">
+            Le Pont entre l'Excellence <span class="italic text-gold">Américaine</span> et le Terroir Français
+          </h2>
+          <div class="space-y-5 text-ivory/55 text-base leading-relaxed">
+            <p>
+              Fondée par <strong class="text-ivory/80">Ghazi Kortbi</strong>, Groupe Valmont est née d'une conviction : 
+              les bartenders français méritent d'accéder aux mêmes standards d'ingrédients que leurs 
+              homologues internationaux, sans concession sur la qualité ni sur le service.
+            </p>
+            <p>
+              Notre mission transcende la simple distribution. Nous construisons un écosystème où 
+              chaque bar, restaurant et hôtel peut exprimer pleinement sa créativité avec des produits 
+              dont la constance est scientifique et le goût, irréprochable.
+            </p>
+          </div>
+
+          <!-- Pillars -->
+          <div class="grid grid-cols-2 gap-4 mt-10">
+            <div class="pillar-card group p-5 rounded-xl border border-white/[0.06] bg-obsidian/50 hover:border-gold/20 transition-all duration-300">
+              <div class="w-10 h-10 rounded-lg bg-gold/10 flex items-center justify-center mb-4 group-hover:bg-gold/20 transition-colors">
+                <i class="fa-solid fa-gem text-gold text-sm"></i>
+              </div>
+              <h4 class="text-sm font-semibold text-ivory/80 mb-1">Qualité Certifiée</h4>
+              <p class="text-xs text-ivory/40 leading-relaxed">Produits originaux ABM, traçabilité complète</p>
+            </div>
+            <div class="pillar-card group p-5 rounded-xl border border-white/[0.06] bg-obsidian/50 hover:border-gold/20 transition-all duration-300">
+              <div class="w-10 h-10 rounded-lg bg-gold/10 flex items-center justify-center mb-4 group-hover:bg-gold/20 transition-colors">
+                <i class="fa-solid fa-route text-gold text-sm"></i>
+              </div>
+              <h4 class="text-sm font-semibold text-ivory/80 mb-1">Logistique Maîtrisée</h4>
+              <p class="text-xs text-ivory/40 leading-relaxed">Stock et livraison sur toute la France</p>
+            </div>
+            <div class="pillar-card group p-5 rounded-xl border border-white/[0.06] bg-obsidian/50 hover:border-gold/20 transition-all duration-300">
+              <div class="w-10 h-10 rounded-lg bg-gold/10 flex items-center justify-center mb-4 group-hover:bg-gold/20 transition-colors">
+                <i class="fa-solid fa-chalkboard-user text-gold text-sm"></i>
+              </div>
+              <h4 class="text-sm font-semibold text-ivory/80 mb-1">Formation Continue</h4>
+              <p class="text-xs text-ivory/40 leading-relaxed">Accompagnement technique et créatif</p>
+            </div>
+            <div class="pillar-card group p-5 rounded-xl border border-white/[0.06] bg-obsidian/50 hover:border-gold/20 transition-all duration-300">
+              <div class="w-10 h-10 rounded-lg bg-gold/10 flex items-center justify-center mb-4 group-hover:bg-gold/20 transition-colors">
+                <i class="fa-solid fa-handshake text-gold text-sm"></i>
+              </div>
+              <h4 class="text-sm font-semibold text-ivory/80 mb-1">Partenariat Durable</h4>
+              <p class="text-xs text-ivory/40 leading-relaxed">Relations de long terme avec nos clients</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Quote Card -->
+        <div class="relative">
+          <div class="absolute -top-10 -right-10 w-40 h-40 rounded-full bg-gold/5 blur-[80px]"></div>
+          <div class="relative bg-obsidianLight border border-white/[0.08] rounded-2xl p-8 lg:p-10">
+            <div class="absolute -top-4 left-8 w-8 h-8 bg-gold/20 rounded-full flex items-center justify-center">
+              <i class="fa-solid fa-quote-left text-gold text-xs"></i>
+            </div>
+            <blockquote class="font-accent text-xl lg:text-2xl text-ivory/80 italic leading-relaxed mb-8">
+              "Notre ambition est de transformer chaque comptoir de bar en un atelier de création 
+              où l'excellence n'est pas un luxe, mais un standard accessible à tous."
+            </blockquote>
+            <footer class="flex items-center gap-4">
+              <div class="w-12 h-12 rounded-full bg-gold/20 flex items-center justify-center">
+                <span class="font-display text-gold font-semibold">GK</span>
+              </div>
+              <div>
+                <p class="text-sm font-semibold text-ivory">Ghazi Kortbi</p>
+                <p class="text-xs text-gold tracking-wide">Président & Fondateur, Groupe Valmont</p>
+              </div>
+            </footer>
+          </div>
+
+          <!-- Markets -->
+          <div class="mt-6 p-6 rounded-2xl border border-white/[0.06] bg-obsidianLight/50">
+            <p class="text-[0.65rem] tracking-[0.2em] uppercase text-ivory/40 mb-4">Marchés Cibles</p>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1.5 rounded-full text-xs text-ivory/60 bg-white/[0.03] border border-white/[0.08] hover:border-gold/30 hover:text-gold transition-all duration-300 cursor-default">Bars & Cocktail Bars</span>
+              <span class="px-3 py-1.5 rounded-full text-xs text-ivory/60 bg-white/[0.03] border border-white/[0.08] hover:border-gold/30 hover:text-gold transition-all duration-300 cursor-default">Restaurants</span>
+              <span class="px-3 py-1.5 rounded-full text-xs text-ivory/60 bg-white/[0.03] border border-white/[0.08] hover:border-gold/30 hover:text-gold transition-all duration-300 cursor-default">Hôtels & Palaces</span>
+              <span class="px-3 py-1.5 rounded-full text-xs text-ivory/60 bg-white/[0.03] border border-white/[0.08] hover:border-gold/30 hover:text-gold transition-all duration-300 cursor-default">Traiteurs</span>
+              <span class="px-3 py-1.5 rounded-full text-xs text-ivory/60 bg-white/[0.03] border border-white/[0.08] hover:border-gold/30 hover:text-gold transition-all duration-300 cursor-default">Cavistes</span>
+              <span class="px-3 py-1.5 rounded-full text-xs text-ivory/60 bg-white/[0.03] border border-white/[0.08] hover:border-gold/30 hover:text-gold transition-all duration-300 cursor-default">Compagnies Aériennes</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== TERRITORY SECTION ========== -->
+  <section id="territoire" class="relative py-32 lg:py-40 overflow-hidden">
+    <div class="absolute inset-0">
+      <div class="absolute top-0 right-0 w-[600px] h-[600px] rounded-full bg-gold/[0.02] blur-[150px]"></div>
+    </div>
+
+    <div class="relative max-w-[1400px] mx-auto px-6 lg:px-12">
+      <div class="text-center mb-20">
+        <span class="inline-block text-[0.7rem] font-medium tracking-[0.25em] uppercase text-gold border border-gold/20 px-5 py-2 rounded-full mb-6">Notre Couverture</span>
+        <h2 class="font-display text-[clamp(2rem,5vw,4rem)] font-semibold text-ivory leading-tight mb-6">
+          Un Territoire <span class="italic text-gold">Francophone</span><br>à Conquérir
+        </h2>
+        <p class="max-w-xl mx-auto text-ivory/50 text-base lg:text-lg font-light">
+          De Paris aux Antilles, de Bruxelles à Dakar — notre réseau de distribution 
+          couvre l'ensemble de l'espace francophone avec une logistique optimisée.
+        </p>
+      </div>
+
+      <!-- Territory Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- Primary -->
+        <div class="territory-card group relative p-7 rounded-2xl border border-gold/20 bg-gold/[0.03] hover:bg-gold/[0.06] transition-all duration-500 lg:col-span-2">
+          <div class="absolute top-0 left-1/2 -translate-x-1/2 px-4 py-1 bg-gold text-obsidian text-[0.6rem] font-bold tracking-wider uppercase rounded-b-lg">Marché Principal</div>
+          <div class="flex items-start gap-5 mt-3">
+            <div class="w-14 h-14 rounded-xl bg-gold/10 flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform duration-500">
+              <i class="fa-solid fa-location-dot text-gold text-xl"></i>
+            </div>
+            <div>
+              <h3 class="font-display text-xl text-ivory font-semibold mb-2">France Métropolitaine</h3>
+              <p class="text-sm text-ivory/50 leading-relaxed">
+                Distribution nationale CHR, GMS et circuits spécialisés. Couverture complète 
+                des grandes métropoles et des zones rurales avec des délais optimisés.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="territory-card group p-7 rounded-2xl border border-white/[0.06] bg-obsidianLight/50 hover:border-gold/20 hover:bg-obsidianLight transition-all duration-500">
+          <div class="w-12 h-12 rounded-xl bg-white/[0.03] flex items-center justify-center mb-5 group-hover:bg-gold/10 transition-colors duration-300">
+            <i class="fa-solid fa-map-pin text-ivory/40 group-hover:text-gold transition-colors text-lg"></i>
+          </div>
+          <h3 class="font-display text-lg text-ivory font-semibold mb-2">Belgique & Luxembourg</h3>
+          <p class="text-sm text-ivory/40 leading-relaxed">Marché francophone intégré avec infrastructure logistique dédiée</p>
+        </div>
+
+        <div class="territory-card group p-7 rounded-2xl border border-white/[0.06] bg-obsidianLight/50 hover:border-gold/20 hover:bg-obsidianLight transition-all duration-500">
+          <div class="w-12 h-12 rounded-xl bg-white/[0.03] flex items-center justify-center mb-5 group-hover:bg-gold/10 transition-colors duration-300">
+            <i class="fa-solid fa-mountain-sun text-ivory/40 group-hover:text-gold transition-colors text-lg"></i>
+          </div>
+          <h3 class="font-display text-lg text-ivory font-semibold mb-2">Suisse Romande</h3>
+          <p class="text-sm text-ivory/40 leading-relaxed">Distribution dans les cantons francophones suisses</p>
+        </div>
+
+        <div class="territory-card group p-7 rounded-2xl border border-white/[0.06] bg-obsidianLight/50 hover:border-gold/20 hover:bg-obsidianLight transition-all duration-500">
+          <div class="w-12 h-12 rounded-xl bg-white/[0.03] flex items-center justify-center mb-5 group-hover:bg-gold/10 transition-colors duration-300">
+            <i class="fa-solid fa-sun text-ivory/40 group-hover:text-gold transition-colors text-lg"></i>
+          </div>
+          <h3 class="font-display text-lg text-ivory font-semibold mb-2">DOM-TOM</h3>
+          <p class="text-sm text-ivory/40 leading-relaxed">Antilles, Réunion, Martinique, Guadeloupe et autres territoires</p>
+        </div>
+
+        <div class="territory-card group p-7 rounded-2xl border border-white/[0.06] bg-obsidianLight/50 hover:border-gold/20 hover:bg-obsidianLight transition-all duration-500">
+          <div class="w-12 h-12 rounded-xl bg-white/[0.03] flex items-center justify-center mb-5 group-hover:bg-gold/10 transition-colors duration-300">
+            <i class="fa-solid fa-globe-africa text-ivory/40 group-hover:text-gold transition-colors text-lg"></i>
+          </div>
+          <h3 class="font-display text-lg text-ivory font-semibold mb-2">Afrique Francophone</h3>
+          <p class="text-sm text-ivory/40 leading-relaxed">Développement progressif sur les marchés d'Afrique francophone</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CTA BANNER ========== -->
+  <section class="relative py-24 lg:py-32 overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-r from-obsidianLight via-obsidianLighter to-obsidianLight"></div>
+    <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(201,169,110,0.06)_0%,transparent_70%)]"></div>
+    <div class="relative max-w-[1400px] mx-auto px-6 lg:px-12 text-center">
+      <h2 class="font-display text-[clamp(1.8rem,4vw,3.5rem)] font-semibold text-ivory leading-tight mb-6">
+        Prêt à Élever Votre <span class="italic text-gold">Carte des Cocktails</span> ?
+      </h2>
+      <p class="max-w-2xl mx-auto text-ivory/50 text-base lg:text-lg font-light mb-10">
+        Que vous soyez distributeur, grossiste ou professionnel CHR, rejoignez le réseau 
+        Groupe Valmont et accédez aux meilleurs ingrédients de mixologie au monde.
+      </p>
+      <a href="#contact" class="inline-flex items-center gap-3 px-10 py-4 bg-gold text-obsidian font-semibold text-sm tracking-wider rounded-xl hover:bg-goldLight transition-all duration-300 hover:shadow-[0_0_50px_rgba(201,169,110,0.25)]">
+        Commencer la Collaboration
+        <i class="fa-solid fa-arrow-right"></i>
+      </a>
+    </div>
+  </section>
+
+  <!-- ========== CONTACT SECTION ========== -->
+  <section id="contact" class="relative py-32 lg:py-40 bg-obsidianLight/30">
+    <div class="max-w-[1400px] mx-auto px-6 lg:px-12">
+      <div class="grid grid-cols-1 lg:grid-cols-5 gap-16 lg:gap-20">
+        <!-- Left: Info -->
+        <div class="lg:col-span-2">
+          <span class="inline-block text-[0.7rem] font-medium tracking-[0.25em] uppercase text-gold border border-gold/20 px-5 py-2 rounded-full mb-8">Nous Rejoindre</span>
+          <h2 class="font-display text-[clamp(2rem,4vw,3rem)] font-semibold text-ivory leading-tight mb-8">
+            Devenir <span class="italic text-gold">Partenaire</span>
+          </h2>
+          <p class="text-ivory/50 text-base leading-relaxed mb-10">
+            Chaque collaboration commence par une conversation. Partagez-nous votre projet, 
+            vos besoins et vos ambitions — nous vous accompagnerons dans le choix des produits 
+            adaptés à votre établissement.
+          </p>
+
+          <div class="space-y-6">
+            <div class="contact-info-item flex items-start gap-4 group">
+              <div class="w-12 h-12 rounded-xl bg-gold/10 flex items-center justify-center flex-shrink-0 group-hover:bg-gold/20 transition-colors">
+                <i class="fa-solid fa-envelope text-gold"></i>
+              </div>
+              <div>
+                <p class="text-xs text-ivory/40 tracking-wider uppercase mb-1">Email</p>
+                <p class="text-sm text-ivory/80 font-medium">contact@groupevalmont.fr</p>
+              </div>
+            </div>
+            <div class="contact-info-item flex items-start gap-4 group">
+              <div class="w-12 h-12 rounded-xl bg-gold/10 flex items-center justify-center flex-shrink-0 group-hover:bg-gold/20 transition-colors">
+                <i class="fa-solid fa-phone text-gold"></i>
+              </div>
+              <div>
+                <p class="text-xs text-ivory/40 tracking-wider uppercase mb-1">Téléphone</p>
+                <p class="text-sm text-ivory/80 font-medium">+33 (0)1 XX XX XX XX</p>
+              </div>
+            </div>
+            <div class="contact-info-item flex items-start gap-4 group">
+              <div class="w-12 h-12 rounded-xl bg-gold/10 flex items-center justify-center flex-shrink-0 group-hover:bg-gold/20 transition-colors">
+                <i class="fa-solid fa-location-dot text-gold"></i>
+              </div>
+              <div>
+                <p class="text-xs text-ivory/40 tracking-wider uppercase mb-1">Siège Social</p>
+                <p class="text-sm text-ivory/80 font-medium">France</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Brand Pills -->
+          <div class="mt-10">
+            <p class="text-xs text-ivory/40 tracking-wider uppercase mb-4">Demandes par marque</p>
+            <div class="flex flex-wrap gap-2">
+              <a href="https://www.finestcall.com" target="_blank" rel="noopener" class="px-4 py-2 rounded-full text-xs font-medium text-finest-light bg-finest/10 border border-finest/20 hover:bg-finest/20 transition-all">Finest Call</a>
+              <a href="https://www.masterofmixes.com" target="_blank" rel="noopener" class="px-4 py-2 rounded-full text-xs font-medium text-master-light bg-master/10 border border-master/20 hover:bg-master/20 transition-all">Master of Mixes</a>
+              <a href="https://www.realingredients.com" target="_blank" rel="noopener" class="px-4 py-2 rounded-full text-xs font-medium text-real-light bg-real/10 border border-real/20 hover:bg-real/20 transition-all">Reàl</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Form -->
+        <div class="lg:col-span-3">
+          <form id="contactForm" class="space-y-6">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              <div class="form-field group">
+                <label class="block text-xs text-ivory/40 tracking-wider uppercase mb-2">Prénom & Nom</label>
+                <input type="text" placeholder="Jean Dupont" required
+                  class="w-full bg-obsidian border border-white/[0.08] rounded-xl px-5 py-3.5 text-sm text-ivory placeholder:text-ivory/20 focus:border-gold/40 focus:outline-none focus:ring-2 focus:ring-gold/10 transition-all duration-300">
+              </div>
+              <div class="form-field group">
+                <label class="block text-xs text-ivory/40 tracking-wider uppercase mb-2">Société</label>
+                <input type="text" placeholder="Nom de votre établissement"
+                  class="w-full bg-obsidian border border-white/[0.08] rounded-xl px-5 py-3.5 text-sm text-ivory placeholder:text-ivory/20 focus:border-gold/40 focus:outline-none focus:ring-2 focus:ring-gold/10 transition-all duration-300">
+              </div>
+            </div>
+            <div class="form-field group">
+              <label class="block text-xs text-ivory/40 tracking-wider uppercase mb-2">Email Professionnel</label>
+              <input type="email" placeholder="jean.dupont@societe.fr" required
+                class="w-full bg-obsidian border border-white/[0.08] rounded-xl px-5 py-3.5 text-sm text-ivory placeholder:text-ivory/20 focus:border-gold/40 focus:outline-none focus:ring-2 focus:ring-gold/10 transition-all duration-300">
+            </div>
+            <div class="form-field group">
+              <label class="block text-xs text-ivory/40 tracking-wider uppercase mb-2">Type d'Établissement</label>
+              <div class="relative">
+                <select required
+                  class="w-full bg-obsidian border border-white/[0.08] rounded-xl px-5 py-3.5 text-sm text-ivory focus:border-gold/40 focus:outline-none focus:ring-2 focus:ring-gold/10 transition-all duration-300 appearance-none cursor-pointer">
+                  <option value="" disabled selected class="text-ivory/20">Sélectionnez...</option>
+                  <option value="bar">Bar / Cocktail Bar</option>
+                  <option value="restaurant">Restaurant</option>
+                  <option value="hotel">Hôtel</option>
+                  <option value="traiteur">Traiteur / Événementiel</option>
+                  <option value="distributeur">Distributeur / Grossiste</option>
+                  <option value="caviste">Caviste / Spécialiste</option>
+                  <option value="autre">Autre</option>
+                </select>
+                <i class="fa-solid fa-chevron-down absolute right-5 top-1/2 -translate-y-1/2 text-ivory/30 text-xs pointer-events-none"></i>
+              </div>
+            </div>
+            <div class="form-field group">
+              <label class="block text-xs text-ivory/40 tracking-wider uppercase mb-2">Message</label>
+              <textarea rows="5" placeholder="Décrivez votre besoin, les produits qui vous intéressent..."
+                class="w-full bg-obsidian border border-white/[0.08] rounded-xl px-5 py-3.5 text-sm text-ivory placeholder:text-ivory/20 focus:border-gold/40 focus:outline-none focus:ring-2 focus:ring-gold/10 transition-all duration-300 resize-none"></textarea>
+            </div>
+            <button type="submit" id="submitBtn"
+              class="w-full py-4 bg-gold text-obsidian font-semibold text-sm tracking-wider rounded-xl hover:bg-goldLight transition-all duration-300 hover:shadow-[0_0_40px_rgba(201,169,110,0.2)] flex items-center justify-center gap-3">
+              <span>Envoyer ma demande</span>
+              <i class="fa-solid fa-paper-plane"></i>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="relative border-t border-white/[0.06] bg-obsidian">
+    <div class="max-w-[1400px] mx-auto px-6 lg:px-12 py-16 lg:py-20">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 lg:gap-8">
+        <!-- Brand -->
+        <div class="lg:col-span-4">
+          <a href="#" class="flex items-center gap-3 mb-6">
+            <div class="w-9 h-9">
+              <svg viewBox="0 0 44 44" fill="none" class="w-full h-full">
+                <rect x="2" y="2" width="40" height="40" rx="8" stroke="#C9A96E" stroke-width="1.2" class="text-gold/40"/>
+                <rect x="8" y="8" width="28" height="28" rx="5" stroke="#C9A96E" stroke-width="0.8" class="text-gold/20"/>
+                <text x="22" y="24" text-anchor="middle" class="fill-gold font-display text-[13px] font-semibold tracking-wider">GV</text>
+              </svg>
+            </div>
+            <div class="flex flex-col leading-none">
+              <span class="text-[0.55rem] font-light tracking-[0.25em] text-gold uppercase">Groupe</span>
+              <span class="font-display text-base font-semibold tracking-[0.12em] text-ivory mt-0.5">VALMONT</span>
+            </div>
+          </a>
+          <p class="text-sm text-ivory/40 leading-relaxed max-w-xs mb-6">
+            Distributeur officiel exclusif de ABM Cocktail Pro pour la France 
+            et l'ensemble des pays francophones.
+          </p>
+          <div class="inline-flex flex-col border border-gold/15 rounded-lg px-4 py-2.5">
+            <span class="text-[0.55rem] text-ivory/30 tracking-wider uppercase">Un partenariat</span>
+            <span class="text-[0.7rem] text-gold font-semibold tracking-wider">ABM COCKTAIL PRO</span>
+          </div>
+        </div>
+
+        <!-- Links -->
+        <div class="lg:col-span-2 lg:col-start-6">
+          <h4 class="text-[0.65rem] font-semibold tracking-[0.15em] uppercase text-ivory/30 mb-5">Navigation</h4>
+          <ul class="space-y-3">
+            <li><a href="#marques" class="text-sm text-ivory/50 hover:text-gold transition-colors duration-300">Nos Marques</a></li>
+            <li><a href="#territoire" class="text-sm text-ivory/50 hover:text-gold transition-colors duration-300">Territoire</a></li>
+            <li><a href="#philosophie" class="text-sm text-ivory/50 hover:text-gold transition-colors duration-300">Philosophie</a></li>
+            <li><a href="#contact" class="text-sm text-ivory/50 hover:text-gold transition-colors duration-300">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="lg:col-span-2">
+          <h4 class="text-[0.65rem] font-semibold tracking-[0.15em] uppercase text-ivory/30 mb-5">Marques</h4>
+          <ul class="space-y-3">
+            <li><a href="https://www.finestcall.com" target="_blank" rel="noopener" class="text-sm text-ivory/50 hover:text-finest-light transition-colors duration-300">Finest Call</a></li>
+            <li><a href="https://www.masterofmixes.com" target="_blank" rel="noopener" class="text-sm text-ivory/50 hover:text-master-light transition-colors duration-300">Master of Mixes</a></li>
+            <li><a href="https://www.realingredients.com" target="_blank" rel="noopener" class="text-sm text-ivory/50 hover:text-real-light transition-colors duration-300">Reàl</a></li>
+            <li><a href="https://abmcocktailpro.com" target="_blank" rel="noopener" class="text-sm text-ivory/50 hover:text-gold transition-colors duration-300">ABM Cocktail Pro</a></li>
+          </ul>
+        </div>
+
+        <div class="lg:col-span-2">
+          <h4 class="text-[0.65rem] font-semibold tracking-[0.15em] uppercase text-ivory/30 mb-5">Secteurs</h4>
+          <ul class="space-y-3">
+            <li class="text-sm text-ivory/50">Bars & Cocktail Bars</li>
+            <li class="text-sm text-ivory/50">Restaurants & Hôtels</li>
+            <li class="text-sm text-ivory/50">Traiteurs & Événementiel</li>
+            <li class="text-sm text-ivory/50">Distributeurs & Cavistes</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Bottom -->
+      <div class="mt-16 pt-8 border-t border-white/[0.06] flex flex-col sm:flex-row items-center justify-between gap-4">
+        <p class="text-xs text-ivory/25">© 2025 Groupe Valmont — Tous droits réservés</p>
+        <p class="text-xs text-ivory/25 text-center sm:text-right">
+          Finest Call, Master of Mixes et Reàl sont des marques d'American Beverage Marketers (ABM)
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

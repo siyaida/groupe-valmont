@@ -1,0 +1,252 @@
+/* ============================================================
+   GROUPE VALMONT — PREMIUM CUSTOM STYLES
+   ============================================================ */
+
+/* ---- Selection ---- */
+::selection {
+  background: rgba(201, 169, 110, 0.3);
+  color: #F0EBE3;
+}
+
+/* ---- Scrollbar ---- */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0A0A0F;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(201, 169, 110, 0.3);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(201, 169, 110, 0.5);
+}
+
+/* ---- Noise Texture ---- */
+.noise-overlay {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 256px 256px;
+}
+
+/* ---- Custom Cursor ---- */
+.custom-cursor {
+  position: fixed;
+  width: 8px;
+  height: 8px;
+  background: #C9A96E;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 10000;
+  mix-blend-mode: difference;
+  transition: transform 0.1s ease;
+}
+.custom-cursor-follower {
+  position: fixed;
+  width: 32px;
+  height: 32px;
+  border: 1px solid rgba(201, 169, 110, 0.4);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 10000;
+  transition: transform 0.15s ease, width 0.3s ease, height 0.3s ease, border-color 0.3s ease;
+}
+.custom-cursor-follower.hover {
+  width: 48px;
+  height: 48px;
+  border-color: rgba(201, 169, 110, 0.7);
+}
+
+/* ---- Progress Bar ---- */
+.progress-bar {
+  transform: scaleX(0);
+}
+
+/* ---- Navbar States ---- */
+#navbar {
+  background: transparent;
+}
+#navbar.scrolled {
+  background: rgba(10, 10, 15, 0.92);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(201, 169, 110, 0.08);
+}
+
+/* ---- Mobile Menu ---- */
+#menuToggle.open .menu-line:nth-child(1) {
+  transform: rotate(45deg) translate(3px, 3px);
+}
+#menuToggle.open .menu-line:nth-child(2) {
+  opacity: 0;
+}
+#menuToggle.open .menu-line:nth-child(3) {
+  width: 24px;
+  transform: rotate(-45deg) translate(3px, -3px);
+}
+#mobileMenu.open {
+  opacity: 1;
+  pointer-events: all;
+}
+
+/* ---- Hero Animations ---- */
+.hero-badge {
+  opacity: 0;
+  transform: translateY(20px);
+}
+.hero-title {
+  opacity: 0;
+}
+.hero-title span {
+  display: block;
+  clip-path: inset(0 0 100% 0);
+}
+.hero-subtitle {
+  opacity: 0;
+  transform: translateY(20px);
+}
+.hero-cta {
+  opacity: 0;
+  transform: translateY(20px);
+}
+.hero-brands {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+/* ---- Section Headers ---- */
+.section-header {
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+/* ---- Brand Cards ---- */
+.brand-card {
+  opacity: 0;
+  transform: translateY(40px);
+}
+
+/* ---- Pillar Cards ---- */
+.pillar-card {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+/* ---- Territory Cards ---- */
+.territory-card {
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+/* ---- Contact Info ---- */
+.contact-info-item {
+  opacity: 0;
+  transform: translateX(-20px);
+}
+
+/* ---- Form Fields ---- */
+.form-field {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+/* ---- Particles ---- */
+.particle {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  background: rgba(201, 169, 110, 0.4);
+  border-radius: 50%;
+  pointer-events: none;
+  animation: particle-float 15s infinite ease-in-out;
+}
+@keyframes particle-float {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--tx), var(--ty)) scale(0.5);
+    opacity: 0;
+  }
+}
+
+/* ---- Smooth Image Loading ---- */
+img {
+  opacity: 1;
+  transition: opacity 0.3s ease;
+}
+img[data-src] {
+  opacity: 0;
+}
+
+/* ---- Focus States ---- */
+input:focus, select:focus, textarea:focus {
+  outline: none;
+}
+
+/* ---- Form Select Option Styling ---- */
+select option {
+  background: #12121A;
+  color: #F0EBE3;
+  padding: 8px;
+}
+
+/* ---- Button Ripple Effect Base ---- */
+.btn-ripple {
+  position: relative;
+  overflow: hidden;
+}
+
+/* ---- Link Underline Animation ---- */
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: #C9A96E;
+  transition: width 0.3s ease;
+}
+.nav-link:hover::after {
+  width: 100%;
+}
+
+/* ---- Mobile Link Stagger ---- */
+.mobile-link {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.4s ease, transform 0.4s ease, color 0.3s ease;
+}
+#mobileMenu.open .mobile-link {
+  opacity: 1;
+  transform: translateY(0);
+}
+#mobileMenu.open .mobile-link:nth-child(1) { transition-delay: 0.1s; }
+#mobileMenu.open .mobile-link:nth-child(2) { transition-delay: 0.15s; }
+#mobileMenu.open .mobile-link:nth-child(3) { transition-delay: 0.2s; }
+#mobileMenu.open .mobile-link:nth-child(4) { transition-delay: 0.25s; }
+
+/* ---- Responsive Typography Scale ---- */
+@media (max-width: 640px) {
+  html {
+    font-size: 15px;
+  }
+}
+
+/* ---- Reduce Motion ---- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
